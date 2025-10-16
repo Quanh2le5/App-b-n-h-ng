@@ -10,6 +10,7 @@ import android.view.View;
 import android.view.animation.Animation;
 import android.view.animation.AnimationUtils;
 import android.widget.AdapterView;
+import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.ListView;
 import android.widget.Toast;
@@ -24,6 +25,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
 import com.google.android.material.navigation.NavigationView;
+import com.nex3z.notificationbadge.NotificationBadge;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -54,6 +56,8 @@ public class MainActivity extends AppCompatActivity {
     ApiBanHang apiBanHang;
     List<SanPhamMoi> mangSpMoi;
     SanPhamMoiAdapter spAdapter;
+    NotificationBadge badge;
+    FrameLayout frameLayout;
 
 
     @Override
@@ -66,6 +70,7 @@ public class MainActivity extends AppCompatActivity {
         ActionBar();
 
         if (isConnected(this)) {
+            Toast.makeText(getApplicationContext(),"Vàoooooooooooo", Toast.LENGTH_SHORT).show();
             ActionViewFlipper();
             getLoaiSanPham();
             getSpMoi();
@@ -86,10 +91,12 @@ public class MainActivity extends AppCompatActivity {
                         break;
                     case 1:
                         Intent dienthoai = new Intent(getApplicationContext(), DienThoaiActivity.class);
+                        dienthoai.putExtra("loai", 1);
                         startActivity(dienthoai);
                         break;
                     case 2:
-                        Intent laptop = new Intent(getApplicationContext(), LaptopActivity.class);
+                        Intent laptop = new Intent(getApplicationContext(), DienThoaiActivity.class);
+                        laptop.putExtra("loai", 2);
                         startActivity(laptop);
                         break;
                 }
@@ -165,16 +172,52 @@ public class MainActivity extends AppCompatActivity {
         toolbar = findViewById(R.id.toolbarmanhinhchinh);
         viewFlipper = findViewById(R.id.viewflipper);
         recyclerViewManHinhChinh = findViewById(R.id.recycleview);
+
         RecyclerView.LayoutManager layoutManager = new GridLayoutManager(this,2);
         recyclerViewManHinhChinh.setLayoutManager(layoutManager);
         recyclerViewManHinhChinh.setHasFixedSize(true);
         navigationView = findViewById(R.id.navigationview);
         listViewManHinhChinh = findViewById(R.id.listviewmanhinhchinh);
         drawerLayout = findViewById(R.id.drawerlayout);
+        badge = findViewById(R.id.menu_sl);
+        frameLayout = findViewById(R.id.framegiohang);
         // khoi tao list
         mangloaisp = new ArrayList<>();
         mangSpMoi =  new ArrayList<>();
+
+        if (Utils.manggiohang == null){
+            Utils.manggiohang = new ArrayList<>();
+
+        }else {
+            int totalitem = 0;
+            for (int i = 0; i<Utils.manggiohang.size(); i++){
+                totalitem = totalitem + Utils.manggiohang.get(i).getSoluong();
+            }
+
+            badge.setText(String.valueOf(totalitem));
+        }
+
+        frameLayout.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent giohang = new Intent(getApplicationContext(), GioHangActivity.class);
+                startActivity(giohang);
+            }
+        });
     }
+
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        int totalitem = 0;
+        for (int i = 0; i<Utils.manggiohang.size(); i++){
+            totalitem = totalitem + Utils.manggiohang.get(i).getSoluong();
+        }
+
+        badge.setText(String.valueOf(totalitem));
+    }
+
     private boolean isConnected (Context context) {
         ConnectivityManager connectivityManager = (ConnectivityManager) context.getSystemService(Context.CONNECTIVITY_SERVICE);
         NetworkInfo wifi = connectivityManager.getNetworkInfo(ConnectivityManager.TYPE_WIFI);

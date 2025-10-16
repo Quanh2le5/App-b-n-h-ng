@@ -21,8 +21,22 @@
         <activity
             android:name=".activity.DienThoaiActivity"
             android:exported="false" />
+
+        <activity android:name=".activity.ChiTietActivity" />
+
+        <activity android:name=".activity.GioHangActivity" />
+
+        <activity android:name=".activity.DangKiActivity" />
+
+        <activity android:name=".activity.ResetPassActivity" />
+
+        <activity android:name=".activity.MainActivity"
+            android:exported="true"/>
+
+        <activity android:name=".activity.ThanhToanActicity"/>
+
         <activity
-            android:name=".activity.MainActivity"
+            android:name=".activity.DangNhapActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -30,6 +44,8 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+
     </application>
 
 </manifest>
